@@ -1,0 +1,13 @@
+// I2C pmod hygro
+https://www.ti.com/lit/ds/symlink/hdc1080.pdf //datasheet
+https://components.espressif.com/components/grstat/hdc1080/versions/1.0.2/readme?language=en
+
+Humedad y temp := Pmod hygro
+cambiar a master i2c a que hygro no manege el i2c por el mismo
+idf.py menuconfig en components, 15ms de espera para cargar
+
+//PWM pmod hb3
+https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/mcpwm.html
+https://digilent.com/reference/pmod/pmodhb3/start //DataSheet
+
+Advertencia de seguridad importante: El manual advierte explícitamente que el pin DIR no debe cambiar de estado mientras el pin EN esté en alto, ya que esto podría crear un cortocircuito en el puente H. Esta es una consideración de seguridad que se gestiona de forma más robusta por hardware con MCPWM.

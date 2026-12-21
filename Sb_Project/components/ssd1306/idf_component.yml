@@ -1,0 +1,5 @@
+version: "1.0.0"
+description: "Driver I2C para displays OLED SSD1306 (128x64) sobre ESP-IDF, usando el driver i2c_master."
+url: "https://github.com/tu-usuario/ssd1306"   # cambia esto si vas a publicarlo
+dependencies:
+  idf: ">=5.0"
