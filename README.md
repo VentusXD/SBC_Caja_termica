@@ -22,43 +22,28 @@ Desarrollar un sistema para controlar la temperatura de una caja mediante una c�
 
 ---
 
-
 ## 3. Prototipo final
 
 <img width="678" height="382" alt="image" src="https://github.com/user-attachments/assets/cec368c6-7bf5-4692-8b23-ef10585baec4" />
 <img width="315" height="432" alt="image" src="https://github.com/user-attachments/assets/268ad525-7b67-4d1f-b15b-671791cc588b" />
-=======
-<img width="317" height="427" alt="image" src="https://github.com/user-attachments/assets/ce1a2317-999c-4de1-8094-2ad2a55ae9be" />
-<img width="671" height="373" alt="image" src="https://github.com/user-attachments/assets/9b5877e3-11c0-430b-a641-fa4cbf646b7b" />
->>>>>>> f74b7cb209cd81eeef495876e886d37413200842
 
+---
 
 ## 4. Lista de componentes
 
 | Componente / modelo | Fabricante | Ref. fabricante | Cantidad | Función | Proveedor |
 | :--- | :--- | :--- | :---: | :--- | :--- |
 | ESP32-WROOM-32 | Espressif / Seeit | ESP32-DEV-30P | 1 | Controlador principal, sensores, control PI, LCD y botones | Inventario SBC |
-<<<<<<< HEAD
 | ESP32-S3 | Espressif | — | 1 | Pasarela (Gateway) Wi-Fi y comunicación MQTT con ThingsBoard | Comprado |
-=======
-| ESP32-S3 | Espressif | — | 1 | Pasarela (Gateway) Wi-Fi y comunicación MQTT con ThingsBoard | Inventario SBC |
->>>>>>> f74b7cb209cd81eeef495876e886d37413200842
 | Pmod HYGRO (HDC1080) | Digilent | 410-347 | 1 | Sensor de temperatura y humedad ambiente (I²C) | Inventario SBC |
 | Sonda sumergible DS18B20 | Maxim / Analog | DS18B20 | 1 | Sensor de temperatura del líquido/tanque (1-Wire) | Inventario SBC |
 | Driver Puente H BTS7960 (43 A) | Infineon / Genérico | BTS7960B | 1 | Etapa de potencia bidireccional PWM para Peltier | Inventario SBC |
 | Conjunto Célula Peltier TEC1-12708 | Adafruit | 1335 | 1 | Actuador termoeléctrico (calor / frío) | Electrónica Embajadores |
 | Relé 12 V | Genérico | — | 1 | Conmutación del ventilador auxiliar desde `GPIO33` | Inventario SBC |
-<<<<<<< HEAD
 | Pantalla TFT LCD 240×240 (ST7789) | Digilent | GMT130-V1.0 | 1 | Interfaz visual local de estado y consigna (SPI) | Comprado |
 | Botones (Pmod BTN) | Digilent | — | 1 | Selección de temperatura (`UP`, `DOWN`, `SET`, `RESET`) | Inventario SBC |
 | Fuente de alimentación (3,3 V / 5 V / 12 V) | Genérico | — | 1 | Alimentación de etapa de potencia (12 V para Peltier/BTS7960/ventilador) y salida directa de 3,3 V para bomba de agua | Inventario SBC |
 | Protoboard 830 puntos | RS PRO | — | 1 | Montaje e interconexión del prototipo | Comprado |
-=======
-| Pantalla TFT LCD 240×240 (ST7789) | Digilent | GMT130-V1.0 | 1 | Interfaz visual local de estado y consigna (SPI) | Inventario SBC |
-| Botones (Pmod BTN) | Digilent | — | 1 | Selección de temperatura (`UP`, `DOWN`, `SET`, `RESET`) | Inventario SBC |
-| Fuente de alimentación (3,3 V / 5 V / 12 V) | Genérico | — | 1 | Alimentación de etapa de potencia (12 V para Peltier/BTS7960/ventilador) y salida directa de 3,3 V para bomba de agua | Inventario SBC |
-| Protoboard 830 puntos | RS PRO | — | 1 | Montaje e interconexión del prototipo | Inventario SBC |
->>>>>>> f74b7cb209cd81eeef495876e886d37413200842
 
 ---
 
@@ -132,11 +117,7 @@ Para coordinar los botones con el encendido seguro de la célula Peltier y el ve
 
 ### 6.1. Circuito esquemático
 
-<<<<<<< HEAD
 <img width="8980" height="6435" alt="esp32proyecto2 (1)" src="https://github.com/user-attachments/assets/6733b8ea-4b4c-440e-8cf7-dde4307d8789" />
-=======
-<img width="8980" height="6435" alt="esp32proyecto2" src="https://github.com/user-attachments/assets/fadb7953-d633-4d79-b31a-43564e59f5c3" />
->>>>>>> f74b7cb209cd81eeef495876e886d37413200842
 
 El circuito alimenta los sensores y la lógica de control a **3,3 V** desde el ESP32, la **bomba de agua** directamente desde la salida de **3,3 V** de la fuente de alimentación, y la etapa de potencia (puente H **BTS7960**, célula **Peltier** y **ventilador** vía relé de 12 V) desde la línea de **12 V**, compartiendo masa común (`GND`). La placa pasarela **ESP32-S3** comparte igualmente la referencia de masa (`GND`) con el nodo controlador para la comunicación serie UART.
 
@@ -167,22 +148,12 @@ El circuito alimenta los sensores y la lógica de control a **3,3 V** desde el E
 
 ---
 
-
-<<<<<<< HEAD
 ## 7. Casos de uso y vídeos demostrativos
 **Vídeo general del proyecto:**
 
 https://upm365.sharepoint.com/:f:/s/SBC26M12-Documentos/IgDRHXYKqj2pRqKT7YPcIUtTARP7K23mhLYmt98b4xiziiA?e=BRg6Sn
 
-=======
-## 7.Vídeo demostrativo
-**Vídeo general del proyecto:**
-
-https://upm365.sharepoint.com/:f:/s/SBC26M12-Documentos/IgDRHXYKqj2pRqKT7YPcIUtTARP7K23mhLYmt98b4xiziiA?e=JSPOCN
->>>>>>> f74b7cb209cd81eeef495876e886d37413200842
-
 ---
-
 
 ## 8. Evidencias sobre implementación de los retos de la asignatura
 **Sí** significa que la funcionalidad se encuentra implementada en el código fuente; **No\*** indica que no consta su implementación en la versión final.
@@ -222,12 +193,8 @@ Al arrancar la placa pasarela (`Caja_Gateway_ESP32S3`), `wifi_provisioning_init(
 ### 8.2. Plataforma IoT: paneles y reglas
 El módulo [`mqtt_tb.c`](Caja_Gateway_ESP32S3/components/mqtt_tb/mqtt_tb.c) del ESP32-S3 establece conexión con el bróker `mqtt://mqtt.eu.thingsboard.cloud:1883` autenticándose mediante *Access Token*. Publica las magnitudes recibidas del controlador por UART con QoS 1 en `v1/devices/me/telemetry` y permanece suscrito a `v1/devices/me/rpc/request/+` para recibir comandos de ajuste remoto (`setValor`) desde el panel de ThingsBoard.
 
-<<<<<<< HEAD
 <img width="1322" height="480" alt="image" src="https://github.com/user-attachments/assets/8442f537-f69f-4844-aecb-0140a89c51e1" />
 
-
-=======
->>>>>>> f74b7cb209cd81eeef495876e886d37413200842
 ### 8.3. Telegram
 No implementado directamente en el firmware. El control remoto bidireccional se realiza mediante peticiones **MQTT RPC** en ThingsBoard (`setValor`), mientras que las notificaciones automáticas por Telegram quedan planteadas como mejora futura mediante *Rule Chains* externas en la plataforma.
 
