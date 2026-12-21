@@ -24,7 +24,6 @@ Desarrollar un sistema para controlar la temperatura de una caja mediante una c√
 
 
 ## 3. Prototipo final
-<<<<<<< HEAD
 
 <img width="678" height="382" alt="image" src="https://github.com/user-attachments/assets/cec368c6-7bf5-4692-8b23-ef10585baec4" />
 <img width="315" height="432" alt="image" src="https://github.com/user-attachments/assets/268ad525-7b67-4d1f-b15b-671791cc588b" />
