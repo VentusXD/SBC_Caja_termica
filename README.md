@@ -63,7 +63,7 @@ Ambos firmwares están desarrollados sobre **ESP-IDF 5.5**.
 
 <img width="1415" height="502" alt="image" src="https://github.com/user-attachments/assets/6cc5e5a4-4ce3-49fc-8d6f-158b2a057690" />
 
-El nodo controlador lee las temperaturas cada segundo, ejecuta el lazo de control PI y envía tramas JSON de telemetría por **UART** (`UART_NUM_2`, `115200` baudios) hacia el nodo pasarela **ESP32-S3** (`GPIO18` RX). El ESP32-S3 parsea las tramas JSON, se conecta a la red local tras el aprovisionamiento mediante SoftAP, publica las lecturas hacia **ThingsBoard Cloud** mediante MQTT (`v1/devices/me/telemetry`) y recibe comandos remotos RPC (`setValor`).
+El nodo controlador lee las temperaturas cada segundo, ejecuta el lazo de control PI y envía tramas JSON de telemetría por **UART** (`UART_NUM_2`, `115200` baudios) hacia el nodo pasarela **ESP32-S3** (`GPIO18` RX). El ESP32-S3 parsea las tramas JSON, se conecta a la red local tras el aprovisionamiento mediante SoftAP, publica las lecturas hacia **ThingsBoard Cloud** mediante MQTT (`v1/devices/me/telemetry`).
 
 ### 5.3. Arquitectura lógica del firmware
 <img width="1057" height="578" alt="image" src="https://github.com/user-attachments/assets/95299ab5-c22a-42cc-abea-51f3bc2688c9" />
@@ -79,7 +79,7 @@ El firmware se estructura sobre **FreeRTOS** en tareas concurrentes:
 
 **En el nodo pasarela (`Caja_Gateway_ESP32S3`):**
 - **Aprovisionamiento y red (`wifi_provisioning`):** Gestiona el portal cautivo inicial (`AP+STA`) y el paso a modo bajo consumo (`WIFI_PS_MIN_MODEM`) una vez obtenida la IP.
-- **Telemetría y RPC (`mqtt_tb`):** Recibe las tramas JSON desde el controlador por UART, las publica en ThingsBoard Cloud y atiende comandos RPC.
+- **Telemetría (`mqtt_tb`):** Recibe las tramas JSON desde el controlador por UART, las publica en ThingsBoard Cloud.
 
 ### 5.4. Diagrama de máquina de estados
 
@@ -164,10 +164,9 @@ https://upm365.sharepoint.com/:f:/s/SBC26M12-Documentos/IgDRHXYKqj2pRqKT7YPcIUtT
 | **Actuadores** | **Sí** | Célula Peltier `TEC1-12708` gobernada por puente H `BTS7960` (MCPWM bidireccional), ventilador auxiliar vía relé de 12 V en `GPIO33` y bomba de agua a 3,3 V |
 | **Plataforma IoT** | **Sí** | Integración con **ThingsBoard Cloud** mediante cliente MQTT ejecutado en la placa pasarela `ESP32-S3` |
 | ↳ Paneles de monitorización de datos | **Sí** | Publicación JSON de variables en el topic `v1/devices/me/telemetry` |
-| ↳ Alarmas y reglas / RPC | **Sí** | Suscripción a peticiones RPC (`v1/devices/me/rpc/request/+`) y procesado JSON con `cJSON` (`setValor`) |
 | **Punto de acceso para configurar Wi-Fi y/u otros parámetros** | **Sí** | Modo `AP+STA` (`esp_tutorial`), servidor HTTP embebido (`/`, `/scan`, `/connect`, `/status`) y almacenamiento en Flash/NVS en el `ESP32-S3` |
 | **Telegram unidireccional** | **No\*** | No implementado directamente en el firmware (delegable en reglas externas de ThingsBoard) |
-| **Telegram bidireccional** | **No\*** | No implementado; el control remoto bidireccional se realiza mediante MQTT RPC en ThingsBoard |
+| **Telegram bidireccional** | **No\*** | No implementado; el control se realiza mediante MQTT en ThingsBoard |
 | **Bluetooth** | **No\*** | No utilizado; la conectividad inalámbrica emplea Wi-Fi IEEE 802.11 |
 | **Actualización remota de firmware (OTA)** | **No\*** | Descartado de la versión final del prototipo |
 | **Estrategias de ahorro de consumo** | **Sí** | Conmutación automática de `WIFI_MODE_APSTA` a `WIFI_MODE_STA` y activación de `WIFI_PS_MIN_MODEM` tras obtener IP en el `ESP32-S3` |
@@ -180,7 +179,7 @@ https://upm365.sharepoint.com/:f:/s/SBC26M12-Documentos/IgDRHXYKqj2pRqKT7YPcIUtT
 | **Actuadores y Control PI** | [BTS7960](Caja_Termica/components/bts7960/bts7960.c), [cabecera PI](Caja_Termica/components/bts7960/include/bts7960.h), [control_temp](Caja_Termica/components/control_temp) | MCPWM 20 kHz, algoritmo PI con *anti-windup* y ventilador (relé 12 V) en `GPIO33` |
 | **Interfaz Local (HMI)** | [LCD](Caja_Termica/components/LCD), [SPI](Caja_Termica/components/SPI), [botonera](Caja_Termica/components/button/button.c), [lógica](Caja_Termica/components/temp_button/temp_button.c) | TFT 240×240 con mutex recursivo; antirrebote 20 ms y máquina de estados |
 | **Comunicación entre placas** | [main.c controlador](Caja_Termica/main/main.c), [main.c gateway](Caja_Gateway_ESP32S3/main/main.c) | Enlace serie UART a `115200 bps` con tramas JSON entre ESP32 y ESP32-S3 |
-| **IoT** | [Cliente MQTT](Caja_Gateway_ESP32S3/components/mqtt_tb/mqtt_tb.c), [cabecera](Caja_Gateway_ESP32S3/components/mqtt_tb/include/mqtt_tb.h) | Telemetría JSON y *handler* RPC (`Caja_Gateway_ESP32S3`) |
+| **IoT** | [Cliente MQTT](Caja_Gateway_ESP32S3/components/mqtt_tb/mqtt_tb.c), [cabecera](Caja_Gateway_ESP32S3/components/mqtt_tb/include/mqtt_tb.h) | Telemetría JSON |
 | **Paneles y reglas** | Configuración externa en ThingsBoard | Sin exportación JSON aportada en el repositorio |
 | **Access Point** | [Provisioning](Caja_Gateway_ESP32S3/components/wifi_provisioning/src/wifi_provisioning.c), [formulario web](Caja_Gateway_ESP32S3/components/wifi_provisioning/webpage/index.html) | SoftAP `esp_tutorial`, servidor HTTP y persistencia Flash (`Caja_Gateway_ESP32S3`) |
 | **Telegram uni/bidireccional** | No implementado en el firmware | Delegable en *Rule Chains* externas de ThingsBoard |
@@ -191,12 +190,12 @@ https://upm365.sharepoint.com/:f:/s/SBC26M12-Documentos/IgDRHXYKqj2pRqKT7YPcIUtT
 Al arrancar la placa pasarela (`Caja_Gateway_ESP32S3`), `wifi_provisioning_init()` configura el **ESP32-S3** en modo **`WIFI_MODE_APSTA`**, levantando el punto de acceso **`esp_tutorial`** (contraseña `test_esp`, canal 1, máximo 4 conexiones) y comprobando si existen credenciales previas guardadas en memoria Flash (`WIFI_STORAGE_FLASH`) para reconectar automáticamente. El servidor HTTP embebido sirve la página `index.html` con escaneo de redes (`/scan`), envío de credenciales (`/connect`) y consulta asíncrona de estado (`/status`).
 
 ### 8.2. Plataforma IoT: paneles y reglas
-El módulo [`mqtt_tb.c`](Caja_Gateway_ESP32S3/components/mqtt_tb/mqtt_tb.c) del ESP32-S3 establece conexión con el bróker `mqtt://mqtt.eu.thingsboard.cloud:1883` autenticándose mediante *Access Token*. Publica las magnitudes recibidas del controlador por UART con QoS 1 en `v1/devices/me/telemetry` y permanece suscrito a `v1/devices/me/rpc/request/+` para recibir comandos de ajuste remoto (`setValor`) desde el panel de ThingsBoard.
+El módulo [`mqtt_tb.c`](Caja_Gateway_ESP32S3/components/mqtt_tb/mqtt_tb.c) del ESP32-S3 establece conexión con el bróker `mqtt://mqtt.eu.thingsboard.cloud:1883` autenticándose mediante *Access Token*. Publica las magnitudes recibidas del controlador por UART con QoS 1 en `v1/devices/me/telemetry`.
 
 <img width="1322" height="480" alt="image" src="https://github.com/user-attachments/assets/8442f537-f69f-4844-aecb-0140a89c51e1" />
 
 ### 8.3. Telegram
-No implementado directamente en el firmware. El control remoto bidireccional se realiza mediante peticiones **MQTT RPC** en ThingsBoard (`setValor`), mientras que las notificaciones automáticas por Telegram quedan planteadas como mejora futura mediante *Rule Chains* externas en la plataforma.
+No implementado directamente en el firmware. El control remoto  se realiza mediante peticiones **MQTT ** en ThingsBoard, mientras que las notificaciones automáticas por Telegram quedan planteadas como mejora futura mediante *Rule Chains* externas en la plataforma.
 
 ### 8.4. Política de ahorro energético
 Dado que el sistema alimenta una célula Peltier y el ventilador desde la línea de 12 V (y la bomba desde 3,3 V), el ahorro energético se centra en **reducir el consumo y la interferencia radioeléctrica de la interfaz Wi-Fi** en el **ESP32-S3** una vez completada la configuración inicial. Cuando el evento `IP_EVENT_STA_GOT_IP` confirma la conexión exitosa al router externo, la función `wifi_low_power_mode()` en [`wifi_provisioning.c`](Caja_Gateway_ESP32S3/components/wifi_provisioning/src/wifi_provisioning.c) apaga el punto de acceso cambiando el modo de `WIFI_MODE_APSTA` a `WIFI_MODE_STA` y habilita el modo de ahorro de energía del módem (`WIFI_PS_MIN_MODEM`).
